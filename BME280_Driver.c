@@ -53,7 +53,7 @@ static BME280_S32_t BME280_compensate_T_int32(bme280_t *dev, BME280_S32_t adc_T)
     return T;
 }
 
-// Returns pressure in Pa as unsigned 32 bit integer in Q24.8 format (24 integer bits and 8 fractional bits). 
+// Returns pressure in Pa as unsigned 32-bit integer in Q24.8 format (24 integer bits and 8 fractional bits). 
 // Output value of “24674867” represents 24674867/256 = 96386.2 Pa = 963.862 hPa
 static BME280_U32_t BME280_compensate_P_int64(bme280_t *dev, BME280_S32_t adc_P) {
     BME280_S64_t var1, var2, p;
@@ -74,7 +74,7 @@ static BME280_U32_t BME280_compensate_P_int64(bme280_t *dev, BME280_S32_t adc_P)
     return (BME280_U32_t)p;
 }
 
-// Returns humidity in %RH as unsigned 32 bit integer in Q22.10 format (22 integer and 10 fractional bits).
+// Returns humidity in %RH as unsigned 32-bit integer in Q22.10 format (22 integer and 10 fractional bits).
 // Output value of "47445" represents 47445/1024 = 46.333 %RH
 static BME280_U32_t BME280_compensate_H_int32(bme280_t *dev, BME280_S32_t adc_H)
 {
@@ -91,6 +91,7 @@ static BME280_U32_t BME280_compensate_H_int32(bme280_t *dev, BME280_S32_t adc_H)
     v_x1_u32r = (v_x1_u32r > 419430400 ? 419430400 : v_x1_u32r);
     return (BME280_U32_t)(v_x1_u32r>>12);
 }
+// End of the Bosch provided code
 
 int bme280_init(bme280_t *dev, i2c_inst_t *i2c_port, uint8_t i2c_addr) {
     if (dev == NULL || i2c_port == NULL) {
